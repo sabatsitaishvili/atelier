@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17130f">
+<title>ATELIER — The Art of Being Human</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+:root{--ink:#f4ead9;--muted:#b9aa96;--gold:#d7b77b;--bg:#17130f;--panel:#211b15;--line:rgba(239,220,190,.16);--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 14% 12%,rgba(172,93,47,.28),transparent 34%),radial-gradient(ellipse at 86% 30%,rgba(91,112,82,.22),transparent 36%),radial-gradient(ellipse at 54% 95%,rgba(159,119,67,.18),transparent 38%),linear-gradient(125deg,#19140f,#292017 48%,#15120f)}
+body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");mix-blend-mode:soft-light;transform:rotate(-4deg)}
+a{color:inherit;text-decoration:none}button{font:inherit}.paint-stroke{position:fixed;z-index:-1;pointer-events:none;filter:blur(28px);opacity:.14;border-radius:48% 52% 63% 37%/42% 35% 65% 58%;transform:rotate(-24deg)}.stroke-one{width:38vw;height:12vw;left:-12vw;top:36vh;background:#c26c39}.stroke-two{width:34vw;height:15vw;right:-12vw;top:70vh;background:#667b57;transform:rotate(32deg)}
+header{position:sticky;top:0;z-index:20;background:rgba(22,18,14,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{max-width:1280px;margin:auto;padding:17px 5.5%;display:flex;align-items:center;justify-content:space-between}.brand{font-family:var(--serif);font-size:24px;letter-spacing:.18em}.brand span{color:var(--gold)}.nav-links{display:flex;gap:34px;align-items:center}.nav-links a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#d4c6b4;transition:.25s}.nav-links a:hover,.nav-links a.active{color:var(--gold)}.menu-btn{display:none;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;padding:5px 12px;border-radius:4px}
+main{min-height:75vh}.page{display:none;animation:pageIn .55s ease both}.page.active{display:block}@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{max-width:1280px;margin:auto;padding:0 5.5%}.eyebrow{font-size:10px;letter-spacing:.27em;text-transform:uppercase;color:var(--gold);font-weight:700}.hero{min-height:690px;display:grid;grid-template-columns:1fr .88fr;gap:5%;align-items:center;padding-top:55px;padding-bottom:70px}.hero-copy h1{font:500 clamp(56px,7vw,100px)/.98 var(--serif);letter-spacing:-.045em;margin:22px 0}.hero-copy h1 em{color:var(--gold);font-weight:400}.hero-copy p{max-width:510px;color:var(--muted);font-size:15px;line-height:1.9}.actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border:1px solid var(--gold);color:#21190f;background:var(--gold);font-size:10px;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;transition:.25s}.btn:hover{background:transparent;color:var(--gold);transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-art{position:relative;padding:15px;border:1px solid rgba(218,185,132,.35);transform:rotate(1.5deg);background:rgba(255,255,255,.025);box-shadow:0 30px 80px #0008}.hero-art:before{content:"";position:absolute;inset:-12px 22px 22px -12px;border:1px solid rgba(218,185,132,.24);z-index:-1}.hero-art img{display:block;width:100%;height:480px;object-fit:cover;filter:saturate(.82)}.art-caption{display:flex;justify-content:space-between;padding:15px 4px 2px;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.art-caption b{color:var(--ink);font:18px var(--serif);letter-spacing:0;text-transform:none}
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;color:#d0b88f;font:italic 20px var(--serif);white-space:nowrap}.ticker span{display:inline-block;padding-left:100%;animation:marquee 28s linear infinite}@keyframes marquee{to{transform:translateX(-100%)}}
+.section{padding:90px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}.section-head h2,.page-heading h1{font:500 clamp(38px,5vw,62px)/1.05 var(--serif);margin:12px 0 0;letter-spacing:-.03em}.section-head p{max-width:370px;color:var(--muted);font-size:13px;line-height:1.8}.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.art-card{cursor:pointer;border:1px solid var(--line);background:rgba(33,27,21,.68);transition:.35s;overflow:hidden}.art-card:hover{transform:translateY(-7px);border-color:rgba(215,183,123,.65);box-shadow:0 22px 45px #0005}.art-card img{width:100%;height:290px;object-fit:cover;display:block;background:#34271c;transition:.6s;filter:saturate(.84)}.art-card:hover img{transform:scale(1.035);filter:saturate(1.05)}.card-info{padding:18px 19px 20px}.card-info small{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:9px}.card-info h3{font:23px var(--serif);font-weight:500;margin:8px 0 5px}.card-info p{color:var(--muted);font-size:12px;margin:0;line-height:1.6}.arrow{float:right;color:var(--gold);font-size:18px}
+.page-heading{padding:90px 0 38px}.page-heading p{max-width:640px;color:var(--muted);line-height:1.8}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 30px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 15px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}.filter.active,.filter:hover{border-color:var(--gold);color:var(--gold)}.search{margin-left:auto;background:#211b15;border:1px solid var(--line);color:var(--ink);padding:11px 14px;min-width:200px;outline:none}.search:focus{border-color:var(--gold)}
+.detail{padding:65px 0 100px}.back{border:0;background:none;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:10px;cursor:pointer;margin-bottom:35px;padding:0}.detail-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:6%;align-items:start}.detail-image{padding:13px;border:1px solid var(--line);background:#241c15}.detail-image img{width:100%;max-height:690px;object-fit:contain;display:block;background:#211a14}.detail-copy{padding-top:12px}.detail-copy h1{font:500 clamp(42px,5vw,68px)/1.03 var(--serif);margin:14px 0}.detail-meta{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase}.detail-copy p{color:#c8bba9;line-height:1.95;font-size:14px}.detail-copy h3{font:25px var(--serif);font-weight:400;margin:32px 0 8px}.fact{border-top:1px solid var(--line);padding:14px 0;color:var(--muted);font-size:12px}.fact b{color:var(--ink);font-weight:500}
+.artist{cursor:pointer;transition:.25s}.artist:hover{padding-left:10px;background:rgba(215,183,123,.045)}.meaning{transition:.25s}.meaning:hover{border-color:rgba(215,183,123,.55);transform:translateY(-3px)}.artist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.artist{border-top:1px solid var(--line);padding:22px 8px 20px 0;cursor:pointer}.artist .num{color:var(--gold);font-size:10px;letter-spacing:.2em}.artist h3{font:27px var(--serif);font-weight:400;margin:13px 0 7px}.artist p{font-size:12px;color:var(--muted);line-height:1.7}.meaning-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.meaning{padding:27px;border:1px solid var(--line);background:rgba(34,27,20,.62)}.meaning h3{font:26px var(--serif);font-weight:400;margin:0 0 10px}.meaning p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.quote{padding:100px 0;text-align:center;border-block:1px solid var(--line);margin:30px 0}.quote blockquote{max-width:850px;margin:18px auto;font:italic clamp(28px,4vw,48px)/1.3 var(--serif);color:#e8d7bd}.quote small{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:9px}
+footer{border-top:1px solid var(--line);padding:35px 5.5%;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.empty{color:var(--muted);padding:40px 0}
+@media(max-width:850px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:65px}.hero-art{max-width:620px;margin:10px auto}.hero-art img{height:390px}.art-grid{grid-template-columns:repeat(2,1fr)}.artist-grid{grid-template-columns:repeat(2,1fr)}.detail-layout{grid-template-columns:1fr}.detail-copy{padding-top:25px}.section-head{display:block}.section-head p{margin-top:16px}}
+@media(max-width:600px){.nav{padding:14px 5%}.brand{font-size:20px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;padding:20px 6%;background:#1b1510;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:22px}.nav-links.open{display:flex}.wrap{padding:0 6%}.hero{padding-top:48px}.hero-copy h1{font-size:58px}.hero-art img{height:310px}.section{padding:65px 0}.art-grid{grid-template-columns:1fr;gap:18px}.art-card img{height:280px}.artist-grid,.meaning-grid{grid-template-columns:1fr}.page-heading{padding:65px 0 25px}.search{margin:8px 0 0;width:100%}.detail{padding-top:38px}.detail-image{padding:7px}footer{padding:28px 6%;flex-direction:column}}
+
+/* Theme system: light mode becomes a blue, animated painted canvas. */
+:root{color-scheme:dark}
+.nav{gap:18px}
+.nav-tools{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.theme-toggle,.account-btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 13px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.theme-toggle:hover,.account-btn:hover{border-color:var(--gold);color:var(--gold)}
+.account-btn{background:var(--gold);color:#20180f;border-color:var(--gold);font-weight:700}
+.account-btn:hover{background:transparent;color:var(--gold)}
+body{transition:background .5s,color .5s}
+body:before,body:after,.paint-stroke{transition:background .8s,opacity .8s,filter .8s}
+body.light-mode{--ink:#172b48;--muted:#536b89;--gold:#245b9a;--bg:#dcecff;--panel:#f2f7ff;--line:rgba(30,75,130,.2);color:var(--ink);color-scheme:light}
+body.light-mode:before{
+ background:
+ radial-gradient(ellipse at 10% 15%,rgba(70,151,232,.52),transparent 34%),
+ radial-gradient(ellipse at 88% 24%,rgba(119,190,255,.55),transparent 36%),
+ radial-gradient(ellipse at 42% 82%,rgba(65,128,207,.38),transparent 42%),
+ linear-gradient(125deg,#d9ebff,#b8d8fa 48%,#eaf4ff);
+}
+body.light-mode:after{
+ opacity:.28;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.025 .12' numOctaves='2' seed='8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.5'/%3E%3C/svg%3E");
+ animation:canvasDrift 18s ease-in-out infinite alternate;
+}
+@keyframes canvasDrift{from{transform:translate3d(-1.5%,0,0) rotate(-3deg) scale(1.02)}to{transform:translate3d(1.5%,1%,0) rotate(3deg) scale(1.08)}}
+body.light-mode .paint-stroke{opacity:.25;filter:blur(34px) saturate(1.25)}
+body.light-mode .stroke-one{background:#287ed0;animation:brushOne 12s ease-in-out infinite alternate}
+body.light-mode .stroke-two{background:#77b8f2;animation:brushTwo 15s ease-in-out infinite alternate}
+@keyframes brushOne{from{transform:rotate(-24deg) translate(-2vw,-2vh) scale(1)}to{transform:rotate(-8deg) translate(8vw,5vh) scale(1.45)}}
+@keyframes brushTwo{from{transform:rotate(32deg) translate(2vw,2vh) scale(1)}to{transform:rotate(18deg) translate(-7vw,-5vh) scale(1.35)}}
+body.light-mode header{background:rgba(226,240,255,.84)}
+body.light-mode .nav-links a{color:#365878}
+body.light-mode .nav-links a:hover,body.light-mode .nav-links a.active{color:#174f8b}
+body.light-mode .hero-art{background:rgba(255,255,255,.3);box-shadow:0 30px 80px rgba(42,88,138,.18)}
+body.light-mode .art-card,body.light-mode .meaning{background:rgba(244,249,255,.66)}
+body.light-mode .art-card:hover{box-shadow:0 22px 45px rgba(42,88,138,.16)}
+body.light-mode .search{background:#f2f7ff;color:#172b48}
+body.light-mode .detail-image{background:#eaf3ff}
+body.light-mode .detail-image img{background:#d9e9fb}
+body.light-mode .detail-copy p{color:#435d7c}
+body.light-mode .quote blockquote{color:#24496f}
+body.light-mode .ticker{color:#315e8c}
+body.light-mode .nav-links{background:#e6f2ff}
+body.light-mode .menu-btn{color:#172b48}
+body.light-mode .btn{background:#245b9a;border-color:#245b9a;color:#fff}
+body.light-mode .btn:hover{background:transparent;color:#245b9a}
+body.light-mode .btn.ghost{color:#24496f;border-color:rgba(30,75,130,.3);background:transparent}
+body.light-mode .btn.ghost:hover{border-color:#245b9a;color:#245b9a}
+.auth-overlay{position:fixed;inset:0;z-index:100;background:rgba(7,12,20,.72);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:22px}
+.auth-overlay.open{display:flex;animation:pageIn .25s ease both}
+.auth-panel{position:relative;width:min(100%,470px);padding:42px;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 100px rgba(0,0,0,.35)}
+.auth-close{position:absolute;right:17px;top:12px;border:0;background:none;color:var(--ink);font-size:29px;cursor:pointer}
+.auth-panel h2{font:500 38px/1.1 var(--serif);margin:12px 0}
+.auth-intro,.auth-note{color:var(--muted);font-size:12px;line-height:1.7}
+.auth-tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin:25px 0 22px}
+.auth-tab{background:none;border:0;border-bottom:2px solid transparent;padding:0 0 12px;color:var(--muted);font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.auth-tab.active{color:var(--gold);border-color:var(--gold)}
+.auth-panel form{display:grid;gap:9px}
+.auth-panel label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+.auth-panel input{width:100%;padding:14px;background:rgba(128,128,128,.08);border:1px solid var(--line);color:var(--ink);outline:none;font:inherit}
+.auth-panel input:focus{border-color:var(--gold)}
+.auth-submit{width:100%;margin-top:12px}
+.auth-note{font-size:10px;margin-top:18px}
+.auth-status{font-size:12px;color:var(--gold);min-height:18px;margin-bottom:0}
+body.light-mode .auth-panel{background:#f2f7ff}
+@media(max-width:850px){.nav-tools{gap:6px}.theme-toggle,.account-btn{padding:9px 10px}}
+@media(max-width:600px){
+ .nav{flex-wrap:wrap}.nav-tools{margin-left:auto;margin-right:10px}
+ .nav-links{top:100%}.theme-toggle,.account-btn{font-size:9px;padding:8px}
+ .auth-panel{padding:34px 24px}
+}
+
+
+/* Expanded museum experiences */
+.daily-artwork{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:34px;align-items:center;border:1px solid var(--line);padding:18px;background:rgba(255,255,255,.025)}
+.daily-artwork img{width:100%;height:330px;object-fit:cover;display:block}
+.daily-copy small,.room-card span,.timeline-era>span,.quiz-step>span{font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.daily-copy h3{font:36px var(--serif);font-weight:400;margin:12px 0}
+.daily-copy p{color:var(--muted);font-size:13px;line-height:1.8}
+.daily-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.room-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.room-card{min-height:245px;padding:28px;border:1px solid var(--line);background:linear-gradient(140deg,rgba(150,100,55,.16),rgba(255,255,255,.025));display:flex;flex-direction:column;align-items:flex-start}
+.room-card h2,.timeline-era h2,.quiz-step h2{font:32px var(--serif);font-weight:400;margin:14px 0 8px}
+.room-card p,.timeline-era p{color:var(--muted);font-size:13px;line-height:1.8;max-width:430px}
+.room-card .btn{margin-top:auto}
+.room-results{padding:70px 0 30px}
+.timeline-list{border-left:1px solid var(--line);margin:25px 0 65px 10px}
+.timeline-era{position:relative;padding:0 0 42px 35px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.timeline-era:before{content:"";position:absolute;left:-6px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px var(--bg)}
+.timeline-era h2{font-size:30px}
+.timeline-results-head{margin-top:20px}
+.quiz-panel{max-width:850px;padding:34px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.quiz-step{padding:8px 0 28px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.quiz-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.quiz-options button{min-height:75px;padding:14px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left;font-size:12px;line-height:1.6;transition:.2s}
+.quiz-options button.selected,.quiz-options button:hover{border-color:var(--gold);background:rgba(215,183,123,.1);color:var(--gold)}
+#quizResult:disabled{opacity:.4;cursor:not-allowed}
+.quiz-outcome{margin-top:25px;color:var(--muted);line-height:1.8}
+.quiz-outcome h3{font:30px var(--serif);color:var(--ink);margin:0 0 8px}
+.review-form{max-width:680px;display:grid;gap:10px;padding:28px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.review-form label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-top:8px}
+.review-form input,.review-form textarea{width:100%;padding:14px;border:1px solid var(--line);background:rgba(128,128,128,.07);color:var(--ink);font:inherit;resize:vertical}
+.review-form .btn{justify-self:start;margin-top:10px}
+.review-note{font-size:10px;color:var(--muted);line-height:1.6}
+.review-list{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:35px 0}
+.review-card{padding:22px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.review-card h3{font:22px var(--serif);font-weight:400;margin:0 0 8px}
+.review-card p{font-size:13px;line-height:1.8;color:var(--muted);white-space:pre-wrap}
+.review-card small{color:var(--gold);font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.save-artwork{margin-top:24px}
+.detail-image{position:relative}
+.zoom-hint{position:absolute;z-index:2;right:22px;top:22px;border:1px solid var(--line);background:rgba(20,16,12,.8);color:#fff;padding:10px 13px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.zoom-overlay{display:none;position:fixed;inset:0;z-index:120;background:rgba(5,5,5,.96);align-items:center;justify-content:center;flex-direction:column;padding:55px 25px 25px}
+.zoom-overlay.open{display:flex}
+.zoom-overlay img{max-width:95vw;max-height:83vh;object-fit:contain;cursor:zoom-in;transition:transform .2s}
+.zoom-overlay img.zoomed{transform:scale(1.7);cursor:zoom-out}
+.zoom-overlay p{color:#ddd;font:18px var(--serif)}
+.zoom-overlay button{position:absolute;right:28px;top:18px;background:none;border:0;color:#fff;font-size:38px;cursor:pointer}
+body.light-mode .daily-artwork,body.light-mode .room-card,body.light-mode .quiz-panel,body.light-mode .review-form,body.light-mode .review-card{background:rgba(244,249,255,.62)}
+body.light-mode .quiz-options button{color:#24496f}
+body.light-mode .quiz-options button.selected{color:#174f8b;background:rgba(50,120,190,.1)}
+body.light-mode .zoom-hint{background:rgba(20,40,65,.85)}
+@media(max-width:850px){.daily-artwork{grid-template-columns:1fr}.daily-artwork img{height:300px}.quiz-options{grid-template-columns:1fr}.room-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.review-list{grid-template-columns:1fr}.quiz-panel{padding:22px}.room-card{min-height:220px}}
+
+
+@media(min-width:851px){.nav{flex-wrap:wrap;row-gap:12px}.nav-links{gap:17px;flex-wrap:wrap}.nav-links a{font-size:9px;letter-spacing:.13em}}
+
+</style>
+</head>
+<body>
+<div class="paint-stroke stroke-one"></div><div class="paint-stroke stroke-two"></div>
+<header><nav class="nav">
+<a class="brand" href="#home" aria-label="Atelier home">ATELIER<span>.</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+<div class="nav-links" id="navLinks">
+<a href="#home" data-nav="home">Home</a><a href="#gallery" data-nav="gallery">Gallery</a><a href="#artists" data-nav="artists">Artists</a><a href="#meanings" data-nav="meanings">Meanings</a><a href="#about" data-nav="about">About</a>
+<a href="#collection" data-nav="collection">My Collection</a>
+<a href="#virtual" data-nav="virtual">Virtual Museum</a>
+<a href="#timeline" data-nav="timeline">Timeline</a>
+<a href="#discover" data-nav="discover">Art Quiz</a>
+<a href="#reviews" data-nav="reviews">Reviews</a>
+</div>
+<div class="nav-tools">
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☼ <span>Light</span></button>
+  <button class="account-btn" id="accountBtn" type="button">Sign in</button>
+</div>
+</nav></header>
+<main>
+<section class="page active" id="home">
+<div class="wrap hero">
+<div class="hero-copy"><div class="eyebrow">An archive of human imagination · Est. 2026</div><h1>Art is how<br>we <em>remember</em><br>being human.</h1><p>Step inside a world of unforgettable paintings, extraordinary artists, and the stories hidden beneath every brushstroke. Look closer. Feel more.</p><div class="actions"><a class="btn" href="#gallery">Explore the collection ↗</a><a class="btn ghost" href="#meanings">Discover meanings</a></div></div>
+<div class="hero-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Vincent van Gogh, The Starry Night" onerror="this.src='https://commons.wikimedia.org/wiki/Special:FilePath/The_Starry_Night.JPG'"><div class="art-caption"><b>The Starry Night</b><span>Vincent van Gogh · 1889</span></div></div>
+</div>
+<div class="ticker"><span>THE BEAUTY OF THE UNFINISHED ✳ THE STORIES WE CARRY ✳ A THOUSAND WAYS TO SEE THE WORLD ✳ </span></div>
+<div class="wrap section daily-section"><div class="section-head"><div><div class="eyebrow">A new perspective every day</div><h2>Artwork of<br>the day.</h2></div><p>A daily invitation to pause, look closer, and discover a new story from the collection.</p></div><div id="dailyArtwork" class="daily-artwork"></div></div>
+<div class="wrap section"><div class="section-head"><div><div class="eyebrow">A few places to begin</div><h2>Works that stay<br>with you.</h2></div><p>Some paintings become part of our shared memory. Here are a few unforgettable doors into the collection.</p></div><div class="art-grid" id="featured"></div></div>
+<div class="wrap section"><div class="section-head"><div><div class="eyebrow">Explore art history</div><h2>Four worlds.<br>Endless ideas.</h2></div><p>Art movements are different visual languages. Each changed how artists represented the world and what a painting could express.</p></div><div class="meaning-grid">
+    <article class="meaning"><h3>Renaissance</h3><p>Perspective, anatomy, balance, and renewed interest in classical ideas. Artists explored believable space and human experience.</p></article>
+    <article class="meaning"><h3>Baroque</h3><p>Dramatic lighting, movement, and theatrical emotion. Baroque paintings make moments feel as if they unfold before us.</p></article>
+    <article class="meaning"><h3>Impressionism</h3><p>Changing light, modern life, and visible brushwork. Artists tried to capture a passing impression instead of polishing every detail.</p></article>
+    <article class="meaning"><h3>Surrealism</h3><p>Dream logic, strange combinations, and imagination. Surrealists challenged the boundary between the familiar world and dreams.</p></article>
+    </div></div><div class="quote"><div class="wrap"><small>A thought to carry</small><blockquote>“The purpose of art is washing the dust of daily life off our souls.”</blockquote><small>— Pablo Picasso</small></div></div>
+</section>
+<section class="page" id="gallery"><div class="wrap"><div class="page-heading"><div class="eyebrow">The collection</div><h1>Explore the gallery.</h1><p>Twenty masterpieces, many centuries, and countless ways of seeing. Select a work to open its story, history, and meaning.</p></div><div class="filters" id="filters"><button class="filter active" data-filter="All">All works</button><button class="filter" data-filter="Famous">Famous</button><button class="filter" data-filter="Dark">Dark & emotional</button><button class="filter" data-filter="Dreamlike">Dreamlike</button><input class="search" id="search" placeholder="Search a painting or artist…"></div><div class="art-grid" id="galleryGrid"></div></div></section>
+<section class="page" id="artists"><div class="wrap"><div class="page-heading"><div class="eyebrow">The minds behind the canvas</div><h1>Meet the artists.</h1><p>Different lives, different eras, and radically different ways of looking at the world.</p></div><div class="artist-grid" id="artistGrid"></div></div></section>
+<section class="page" id="meanings"><div class="wrap"><div class="page-heading"><div class="eyebrow">Look beneath the surface</div><h1>What does art mean?</h1><p>A painting can be a story, a protest, a dream, a memory, or a question that has no single answer.</p></div><div class="meaning-grid">
+<article class="meaning"><h3>Light & darkness</h3><p>Artists use contrast to guide our eyes and emotions. A small area of light can suggest hope, truth, or revelation surrounded by uncertainty.</p></article>
+<article class="meaning"><h3>Symbols & secrets</h3><p>Objects, gestures, flowers, mirrors, and colours can carry cultural meanings. Their significance often depends on the time and place in which a work was made.</p></article>
+<article class="meaning"><h3>Dreams & the unconscious</h3><p>Surrealist art combines familiar things in unfamiliar ways, inviting us to explore memory, imagination, and the strange logic of dreams.</p></article>
+<article class="meaning"><h3>Power & protest</h3><p>Some works preserve moments of conflict or challenge authority. Art can make people visible, question systems, and hold history in view.</p></article>
+<article class="meaning"><h3>Love & connection</h3><p>Portraits and intimate scenes can capture tenderness, longing, distance, and the complicated ways people relate to one another.</p></article>
+<article class="meaning"><h3>Nature & time</h3><p>Landscapes can express awe, loneliness, change, or the smallness of human life in a vast world.</p></article>
+</div></div></section>
+<section class="page" id="about"><div class="wrap"><div class="page-heading"><div class="eyebrow">Our idea</div><h1>More than a museum.</h1><p>ATELIER is a little digital space for looking slowly. It brings together famous works and the context that helps us understand why they still matter.</p></div><div class="meaning-grid"><article class="meaning"><h3>Look closely</h3><p>Notice the colour, composition, gesture, and details before reaching for an explanation. Your own response is part of the experience.</p></article><article class="meaning"><h3>Stay curious</h3><p>Art history is full of debate. Interpretations can differ, and a good question can be as valuable as a definitive answer.</p></article></div></div></section>
+
+<section class="page" id="collection"><div class="wrap"><div class="page-heading"><div class="eyebrow">Your personal gallery</div><h1>My collection.</h1><p>Keep the artworks that speak to you. Your saved works stay in this browser on this device.</p></div><div id="savedGrid" class="art-grid"></div></div></section>
+<section class="page" id="virtual"><div class="wrap"><div class="page-heading"><div class="eyebrow">Walk through art history</div><h1>The virtual museum.</h1><p>Choose a room and explore a curated selection. Each room is arranged around a different mood and way of seeing.</p></div><div class="room-grid">
+<article class="room-card" data-room="All"><span>01 / THE GRAND HALL</span><h2>Masterpieces</h2><p>Iconic works that shaped the history of art.</p><button class="btn ghost room-open">Enter room ↗</button></article>
+<article class="room-card" data-room="Dark"><span>02 / THE SHADOW ROOM</span><h2>Dark & emotional</h2><p>Paintings that explore fear, grief, solitude, and resilience.</p><button class="btn ghost room-open">Enter room ↗</button></article>
+<article class="room-card" data-room="Dreamlike"><span>03 / THE DREAM ROOM</span><h2>Dreamscapes</h2><p>Unreal worlds, strange symbols, and impossible visions.</p><button class="btn ghost room-open">Enter room ↗</button></article>
+<article class="room-card" data-room="Famous"><span>04 / THE ICON ROOM</span><h2>Famous works</h2><p>Recognizable paintings with stories worth knowing.</p><button class="btn ghost room-open">Enter room ↗</button></article>
+</div><div class="room-results"><div class="section-head"><div><div class="eyebrow" id="roomEyebrow">Select a room</div><h2 id="roomTitle">Your tour awaits.</h2></div><p id="roomDescription">Choose one of the rooms above to begin exploring.</p></div><div class="art-grid" id="roomGrid"></div></div></div></section>
+<section class="page" id="timeline"><div class="wrap"><div class="page-heading"><div class="eyebrow">A journey through time</div><h1>The art timeline.</h1><p>Travel through centuries of changing ideas, techniques, and artistic movements. Select an era to explore related works.</p></div><div class="timeline-list" id="timelineList">
+<article class="timeline-era" data-era="Renaissance"><span>c. 1400–1600</span><h2>Renaissance</h2><p>Perspective, proportion, anatomy, and renewed curiosity about the natural world.</p><button class="btn ghost era-open">Explore works ↗</button></article>
+<article class="timeline-era" data-era="Baroque"><span>c. 1600–1750</span><h2>Baroque</h2><p>Bold movement, theatrical compositions, and dramatic contrasts of light and shadow.</p><button class="btn ghost era-open">Explore works ↗</button></article>
+<article class="timeline-era" data-era="Romanticism"><span>c. 1780–1850</span><h2>Romanticism</h2><p>Emotion, nature, imagination, and the power of the individual experience.</p><button class="btn ghost era-open">Explore works ↗</button></article>
+<article class="timeline-era" data-era="Impressionism"><span>c. 1860–1890</span><h2>Impressionism</h2><p>Modern life, changing light, and visible brushwork that captured fleeting moments.</p><button class="btn ghost era-open">Explore works ↗</button></article>
+<article class="timeline-era" data-era="Post-Impressionism"><span>c. 1880–1910</span><h2>Post-Impressionism</h2><p>Personal expression, structure, symbolism, and colour pushed beyond observation.</p><button class="btn ghost era-open">Explore works ↗</button></article>
+<article class="timeline-era" data-era="Surrealism"><span>c. 1920–1950</span><h2>Surrealism</h2><p>Dream logic, unexpected combinations, and the imagination beyond ordinary reality.</p><button class="btn ghost era-open">Explore works ↗</button></article>
+</div><div class="section-head timeline-results-head"><div><div class="eyebrow" id="eraEyebrow">Explore an era</div><h2 id="eraTitle">Art through the ages.</h2></div></div><div class="art-grid" id="eraGrid"></div></div></section>
+<section class="page" id="discover"><div class="wrap"><div class="page-heading"><div class="eyebrow">A little self-discovery</div><h1>Find your art taste.</h1><p>Answer three quick questions and ATELIER will suggest a direction in the collection.</p></div><div class="quiz-panel" id="quizPanel">
+<div class="quiz-step"><span>01 / YOUR MOOD</span><h2>What kind of atmosphere draws you in?</h2><div class="quiz-options" data-question="mood"><button type="button" data-value="Dark">Dark, intense & emotional</button><button type="button" data-value="Dreamlike">Mysterious & dreamlike</button><button type="button" data-value="Famous">Iconic & full of life</button></div></div>
+<div class="quiz-step"><span>02 / YOUR WORLD</span><h2>Which world would you rather explore?</h2><div class="quiz-options" data-question="world"><button type="button" data-value="nature">Wild nature & landscapes</button><button type="button" data-value="people">People, portraits & feelings</button><button type="button" data-value="imagination">Symbols, dreams & imagination</button></div></div>
+<div class="quiz-step"><span>03 / YOUR COLOURS</span><h2>Which palette feels most like you?</h2><div class="quiz-options" data-question="palette"><button type="button" data-value="bold">Bold, expressive colours</button><button type="button" data-value="soft">Soft, quiet tones</button><button type="button" data-value="contrast">Deep shadows & bright light</button></div></div>
+<button class="btn" id="quizResult" type="button" disabled>Reveal my art taste ↗</button><div id="quizOutcome" class="quiz-outcome" aria-live="polite"></div></div></div></section>
+<section class="page" id="reviews"><div class="wrap"><div class="page-heading"><div class="eyebrow">The visitor's voice</div><h1>Thoughts from the gallery.</h1><p>Share what a painting made you feel, or leave a note about your experience exploring ATELIER.</p></div><form id="reviewForm" class="review-form"><label for="reviewName">Your display name</label><input id="reviewName" maxlength="40" placeholder="Art admirer" required><label for="reviewText">Your thoughts</label><textarea id="reviewText" maxlength="500" rows="4" placeholder="What stayed with you?" required></textarea><button class="btn" type="submit">Share your thoughts ↗</button><p class="review-note">Reviews are saved locally in this browser for this demo. Please don't include private information.</p></form><div class="review-list" id="reviewList"></div></div></section>
+<div class="zoom-overlay" id="zoomOverlay" aria-hidden="true"><button id="zoomClose" aria-label="Close zoom">×</button><img id="zoomImage" alt="Zoomed artwork"><p id="zoomCaption"></p></div>
+<section class="page" id="artist-detail"><div class="wrap detail"><button class="back" onclick="location.hash='artists'">← Back to artists</button><div class="detail-layout"><div class="detail-image"><img id="artistImg" alt="Artist artwork"></div><div class="detail-copy"><div class="eyebrow">Artist profile</div><h1 id="artistName"></h1><div class="detail-meta" id="artistYears"></div><h3>Life & work</h3><p id="artistBio"></p><h3>Artistic legacy</h3><p id="artistLegacy"></p><h3>Explore their work</h3><div id="artistWorks"></div></div></div></div></section>
+    <section class="page" id="detail"><div class="wrap detail"><button class="back" id="backBtn">← Back to collection</button><div class="detail-layout"><div class="detail-image"><button class="zoom-hint" id="zoomArtwork" type="button">⌕ Explore details</button><img id="detailImg" alt=""></div><div class="detail-copy"><div class="eyebrow" id="detailCategory"></div><h1 id="detailTitle"></h1><div class="detail-meta" id="detailMeta"></div><h3>The story</h3><p id="detailStory"></p><h3>What might it mean?</h3><p id="detailMeaning"></p><div class="fact" id="detailFact"></div><button class="btn ghost save-artwork" id="saveArtwork" type="button">♡ Save to my collection</button></div></div></div></section>
+</main>
+<footer><span>© 2026 ATELIER — The Art of Being Human</span><span>Made for the curious eye · Take your time</span></footer>
+
+<div class="auth-overlay" id="authOverlay" aria-hidden="true">
+  <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-close" id="authClose" aria-label="Close">×</button>
+    <div class="eyebrow">Your personal gallery</div>
+    <h2 id="authTitle">Welcome to ATELIER.</h2>
+    <p class="auth-intro">Sign in or create an account to make this museum feel like yours.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="signInTab" type="button">Sign in</button>
+      <button class="auth-tab" id="signUpTab" type="button">Create account</button>
+    </div>
+    <form id="authForm">
+      <label for="authName" id="nameLabel" hidden>Your name</label>
+      <input id="authName" type="text" autocomplete="name" placeholder="Your name" hidden>
+      <label for="authEmail">Email address</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required>
+      <button class="btn auth-submit" type="submit" id="authSubmit">Sign in ↗</button>
+    </form>
+    <p class="auth-note" id="authNote">This preview demonstrates the account interface. Real accounts require a secure authentication service.</p>
+    <p class="auth-status" id="authStatus" role="status"></p>
+  </div>
+</div>
+
+<script>
+const works=[
+{t:"The Starry Night",a:"Vincent van Gogh",y:"1889",c:"Dreamlike",tag:"Famous",file:"Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",story:"Painted while Van Gogh was staying at the Saint-Paul-de-Mausole asylum in southern France, this night sky transforms the view beyond his window into a restless, expressive vision. The swirling sky, glowing stars, and quiet village feel both intimate and immense.",meaning:"The painting is often read as a meeting of turmoil and wonder. Its moving sky can suggest intense feeling, while the village below offers a sense of calm. There is no single agreed meaning; the power lies in the tension between them.",fact:"Oil on canvas · Museum of Modern Art, New York."},
+{t:"The Scream",a:"Edvard Munch",y:"1893",c:"Dark",tag:"Dark",file:"Edvard_Munch,_The_Scream.jpg",story:"Munch created several versions of this famous image. A solitary figure stands on a bridge beneath a vivid, unsettled sky, while the landscape seems to echo an overwhelming emotional experience.",meaning:"The figure is often understood as an image of anxiety or existential fear. Munch described an experience of feeling a great, infinite scream pass through nature. The work gives an invisible emotion a visible form.",fact:"Tempera and crayon on cardboard · National Museum, Oslo (one version)."},
+{t:"Mona Lisa",a:"Leonardo da Vinci",y:"c. 1503–1519",c:"Famous",tag:"Famous",file:"Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",story:"Leonardo's portrait is celebrated for its subtle expression, atmospheric landscape, and extraordinary sfumato technique, which softens transitions between light and shadow. The identity of the sitter is widely associated with Lisa Gherardini.",meaning:"Her expression seems to change as we look, partly because Leonardo avoided sharp outlines around the mouth and eyes. The distant landscape adds mystery and makes the portrait feel larger than a simple likeness.",fact:"Oil on poplar panel · Musée du Louvre, Paris."},
+{t:"Girl with a Pearl Earring",a:"Johannes Vermeer",y:"c. 1665",c:"Famous",tag:"Famous",file:"Girl_with_a_Pearl_Earring.jpg",story:"Often called a tronie—a study of a character or expression rather than a formal portrait—the painting shows a young figure turning toward the viewer. Vermeer uses a dark background to make the face, fabric, and luminous earring stand out.",meaning:"The direct gaze and moment of turning create a sense that we have interrupted a private instant. The pearl catches light, but the sitter's identity remains unknown, leaving room for imagination.",fact:"Oil on canvas · Mauritshuis, The Hague."},
+{t:"The Persistence of Memory",a:"Salvador Dalí",y:"1931",c:"Dreamlike",tag:"Dreamlike",file:"The_Persistence_of_Memory.jpg",story:"Dalí's small but iconic painting places limp watches in a quiet, dreamlike landscape. Familiar objects behave in unfamiliar ways, as if the rules of the physical world have softened.",meaning:"The melting clocks are often associated with the unstable experience of time in dreams and memory. Rather than offering a puzzle with one answer, Dalí invites us into a world where certainty slips away.",fact:"Oil on canvas · Museum of Modern Art, New York."},
+{t:"The Great Wave off Kanagawa",a:"Katsushika Hokusai",y:"c. 1831",c:"Famous",tag:"Famous",file:"The_Great_Wave_off_Kanagawa.jpg",story:"This woodblock print is part of Hokusai's series Thirty-six Views of Mount Fuji. A towering wave curls above small boats, while Mount Fuji appears in the distance, tiny but steady.",meaning:"The image balances danger and beauty. The immense wave makes human life seem fragile, while the mountain suggests permanence. Its bold composition helped make it one of the most recognizable images in Japanese art.",fact:"Colour woodblock print · Metropolitan Museum of Art collection."},
+{t:"The Kiss",a:"Gustav Klimt",y:"1907–1908",c:"Famous",tag:"Famous",file:"The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",story:"Klimt's golden painting shows two figures wrapped in patterned robes, surrounded by a field of flowers. Gold leaf and decorative shapes make the embrace feel almost outside ordinary time.",meaning:"The work is commonly associated with intimacy, tenderness, and union. The contrast between angular and rounded patterns has also been read as a visual dialogue between different energies.",fact:"Oil and gold leaf on canvas · Belvedere, Vienna."},
+{t:"Guernica",a:"Pablo Picasso",y:"1937",c:"Dark",tag:"Dark",file:"PicassoGuernica.jpg",story:"Picasso painted this monumental anti-war work after the bombing of the Basque town of Guernica during the Spanish Civil War. Fragmented figures and stark monochrome forms fill the canvas with anguish and disruption.",meaning:"Rather than documenting one scene realistically, Picasso uses distortion and symbols to communicate the human cost of violence. The painting became an enduring protest against war and attacks on civilians.",fact:"Oil on canvas · Museo Reina Sofía, Madrid."},
+{t:"The Birth of Venus",a:"Sandro Botticelli",y:"c. 1485",c:"Famous",tag:"Famous",file:"Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",story:"Botticelli imagines Venus arriving on the shore after emerging from the sea. The flowing lines, delicate figures, and pale colours give the mythological scene a poetic, otherworldly quality.",meaning:"The painting draws on classical mythology and Renaissance interest in ancient ideas of beauty. Venus can be understood as an image of beauty arriving in the world, though interpretations vary.",fact:"Tempera on canvas · Uffizi Gallery, Florence."},
+{t:"American Gothic",a:"Grant Wood",y:"1930",c:"Famous",tag:"Famous",file:"Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",story:"Wood painted a farmer and a woman standing before a distinctive Gothic Revival house. The models were his sister and his dentist, not a married couple as many viewers assume.",meaning:"The painting has been read as a portrait of rural identity, resilience, and social change. Its serious expressions have also inspired parody, showing how strongly an image can enter popular culture.",fact:"Oil on beaverboard · Art Institute of Chicago."},
+{t:"Water Lilies",a:"Claude Monet",y:"1914–1926",c:"Dreamlike",tag:"Dreamlike",file:"Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg",story:"Monet returned again and again to the pond in his garden at Giverny. Across many paintings, he explored changing light, reflections, water, and the shifting colours of a single place.",meaning:"The paintings invite slow looking. Reflections blur the boundary between sky and water, and the absence of a fixed horizon can make the viewer feel immersed in the scene.",fact:"Part of a large series of oil paintings created over many years."},
+{t:"The Night Watch",a:"Rembrandt van Rijn",y:"1642",c:"Famous",tag:"Famous",file:"The_Nightwatch_by_Rembrandt.jpg",story:"Rembrandt's huge group portrait depicts a civic guard company in lively motion. Dramatic light, overlapping gestures, and varied expressions turn a commissioned portrait into a theatrical scene.",meaning:"The painting celebrates civic identity while challenging the still, orderly format expected of many group portraits. Its title is misleading: the scene is not actually set at night.",fact:"Oil on canvas · Rijksmuseum, Amsterdam."},
+{t:"The Son of Man",a:"René Magritte",y:"1964",c:"Dreamlike",tag:"Dreamlike",file:"Magritte_TheSonOfMan.jpg",story:"A formally dressed man stands before a low wall and the sea, his face hidden by a floating green apple. Magritte makes an ordinary object feel strange simply by placing it where it does not belong.",meaning:"Magritte explained that we constantly want to see what is hidden, while what we see can conceal something else. The apple becomes a playful barrier between appearance and identity.",fact:"Oil on canvas · Private collection."},
+{t:"The Creation of Adam",a:"Michelangelo",y:"c. 1511–1512",c:"Famous",tag:"Famous",file:"Creation_of_Adam.jpg",story:"On the ceiling of the Sistine Chapel, Michelangelo depicts the moment God gives life to Adam. Their nearly touching hands create one of the most recognizable gestures in Western art.",meaning:"The small gap between the fingers holds the scene in suspense. It can be read as the instant before life, connection, or divine energy passes between the figures.",fact:"Fresco · Sistine Chapel, Vatican City."},
+{t:"The Garden of Earthly Delights",a:"Hieronymus Bosch",y:"c. 1490–1510",c:"Dark",tag:"Dark",file:"The_Garden_of_Earthly_Delights_by_Bosch.jpg",story:"This elaborate triptych moves from the Garden of Eden to a crowded world of pleasure and finally to a dark, strange vision of punishment. Its countless small details reward careful observation.",meaning:"Scholars continue to debate the painting's precise message. It is often interpreted as a warning about temptation and the consequences of human choices, but its imaginative details resist simple explanation.",fact:"Oil on oak panels · Museo del Prado, Madrid."},
+{t:"The Wanderer above the Sea of Fog",a:"Caspar David Friedrich",y:"c. 1818",c:"Dreamlike",tag:"Dreamlike",file:"Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpg",story:"A lone figure stands on a rocky summit, looking out over a sea of mist and distant peaks. The viewer sees the landscape from behind the figure, sharing the same uncertain outlook.",meaning:"The painting is often linked to Romantic ideas of the sublime: awe before nature's vastness and mystery. The wanderer can represent a person facing the unknown.",fact:"Oil on canvas · Hamburger Kunsthalle, Hamburg."},
+{t:"Nighthawks",a:"Edward Hopper",y:"1942",c:"Dark",tag:"Dark",file:"Nighthawks_by_Edward_Hopper_1942.jpg",story:"Hopper shows a brightly lit diner on a quiet city corner late at night. The glass windows reveal a small group of people, but the street outside feels empty and still.",meaning:"The painting is frequently associated with urban isolation and modern life. Yet it does not dictate how we should feel: the light can seem lonely, peaceful, or strangely welcoming.",fact:"Oil on canvas · Art Institute of Chicago."},
+{t:"The Arnolfini Portrait",a:"Jan van Eyck",y:"1434",c:"Famous",tag:"Famous",file:"The_Arnolfini_Portrait_(1434).jpg",story:"Van Eyck's detailed interior portrait includes a convex mirror, a small dog, rich fabrics, and carefully observed objects. The painting is famous for its extraordinary precision and layered symbolism.",meaning:"The objects may suggest ideas about status, domestic life, and relationships, though the exact purpose of the scene remains debated. The mirror also draws attention to the act of seeing itself.",fact:"Oil on oak panel · National Gallery, London."},
+{t:"Liberty Leading the People",a:"Eugène Delacroix",y:"1830",c:"Dark",tag:"Famous",file:"Eugène_Delacroix_-_La_liberté_guidant_le_peuple.jpg",story:"Delacroix's painting commemorates the July Revolution of 1830 in France. A symbolic figure of Liberty leads people across a barricade, carrying the tricolour flag.",meaning:"The painting combines a real historical event with allegory. Liberty is both a symbolic figure and a rallying image for people demanding political change.",fact:"Oil on canvas · Musée du Louvre, Paris."},
+{t:"The School of Athens",a:"Raphael",y:"1509–1511",c:"Famous",tag:"Famous",file:"The_School_of_Athens_(Raphael).jpg",story:"Raphael gathered great thinkers of antiquity into an imagined architectural space. Plato and Aristotle stand at the centre, surrounded by philosophers, mathematicians, and students.",meaning:"The fresco celebrates learning, debate, and the pursuit of knowledge. Its balanced architecture and lively gestures make ideas feel like a shared human activity.",fact:"Fresco · Raphael Rooms, Vatican Museums."},
+{t:"The Two Fridas",a:"Frida Kahlo",y:"1939",c:"Dark",tag:"Dark",file:"The_Two_Fridas.jpg",story:"Kahlo paints two versions of herself seated side by side, holding hands. Their clothing, exposed hearts, and connecting vein create a powerful double self-portrait.",meaning:"The painting is often connected to identity, emotional pain, and the different parts of the self. Kahlo's work frequently draws on personal experience without reducing it to a single explanation.",fact:"Oil on canvas · Museo de Arte Moderno, Mexico City."}
+];
+const artists=[
+["Leonardo da Vinci","1452–1519 · Italy","Artist, inventor, and observer of nature. His paintings are admired for subtle expression, careful composition, and sfumato."],
+["Vincent van Gogh","1853–1890 · Netherlands","Known for expressive colour and energetic brushwork. His paintings transformed everyday subjects into deeply personal visions."],
+["Frida Kahlo","1907–1954 · Mexico","Created intensely personal paintings exploring identity, memory, culture, and the body."],
+["Claude Monet","1840–1926 · France","A leading Impressionist who studied how light and atmosphere change the appearance of a scene."],
+["Pablo Picasso","1881–1973 · Spain","A major force in modern art whose experiments with form helped shape Cubism and many other movements."],
+["Edvard Munch","1863–1944 · Norway","Explored emotion, anxiety, love, and loss through expressive forms and powerful colour."],
+["Salvador Dalí","1904–1989 · Spain","A leading Surrealist known for precise, dreamlike scenes and surprising combinations of objects."],
+["Johannes Vermeer","1632–1675 · Netherlands","Painted quiet domestic scenes with extraordinary attention to light, colour, and atmosphere."]
+];
+const artistProfiles = {
+"Leonardo da Vinci":{bio:"A Renaissance polymath whose curiosity crossed painting, engineering, anatomy, architecture, and the study of nature. He treated observation as the foundation of invention.",legacy:"His paintings are admired for psychological subtlety, balanced composition, and sfumato: softly blended transitions that make forms emerge from atmosphere.",image:"Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg"},
+"Vincent van Gogh":{bio:"A Dutch painter who developed a distinctive approach to colour and brushwork. He painted landscapes, portraits, and everyday subjects with intense attention and feeling.",legacy:"His energetic marks and expressive colour helped shape modern art. His letters preserve his reflections on art, nature, and creativity.",image:"Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"},
+"Frida Kahlo":{bio:"A Mexican painter whose work drew on personal experience, Mexican visual culture, symbolism, and identity. Many of her paintings are self-portraits.",legacy:"Her direct imagery has influenced generations of artists and viewers interested in identity, memory, and personal storytelling.",image:"The_Two_Fridas.jpg"},
+"Claude Monet":{bio:"A central figure in Impressionism. He repeatedly painted the same subjects at different times of day to study how light and atmosphere transform colour.",legacy:"His late water-lily paintings approach abstraction through colour, reflection, and scale.",image:"Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg"},
+"Pablo Picasso":{bio:"A Spanish artist whose long career moved through many styles and materials. Alongside Georges Braque, he helped develop Cubism.",legacy:"His experimentation changed modern art. Guernica also shows how formal invention can address public events and human suffering.",image:"PicassoGuernica.jpg"},
+"Edvard Munch":{bio:"A Norwegian artist whose paintings and prints explored love, anxiety, illness, grief, and mortality.",legacy:"His expressive colour and simplified forms helped shape Expressionism, showing how art can communicate inner emotional states.",image:"Edvard_Munch,_The_Scream.jpg"},
+"Salvador Dalí":{bio:"A Spanish Surrealist known for technically precise paintings that place strange, dreamlike scenes in sharply observed settings.",legacy:"He made Surrealism widely recognizable through visual wit, illusion, and unexpected imagery.",image:"The_Persistence_of_Memory.jpg"},
+"Johannes Vermeer":{bio:"A Dutch painter who created quiet domestic interiors and portraits, often using carefully controlled daylight and a limited palette.",legacy:"His paintings are celebrated for their stillness, delicate handling of light, and ability to make an ordinary moment feel mysterious.",image:"Girl_with_a_Pearl_Earring.jpg"}
+};
+function imgUrl(file){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)}
+function card(w){return `<article class="art-card" data-title="${w.t.toLowerCase()} ${w.a.toLowerCase()}" onclick="openWork('${works.indexOf(w)}')"><img loading="lazy" src="${imgUrl(w.file)}" alt="${w.t}" onerror="imageFallback(this,'${w.t.replace(/'/g,"")}','${w.a.replace(/'/g,"")}')"><div class="card-info"><small>${w.a} · ${w.y}</small><h3>${w.t}<span class="arrow">↗</span></h3><p>${w.c==="Dark"?"Dark & emotional":w.c==="Dreamlike"?"Dreamlike":"A celebrated masterpiece"}</p></div></article>`}
+function imageFallback(img,title,artist){if(img.dataset.tried)return;img.dataset.tried="1";img.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(title.replaceAll(" ","_")+".jpg");img.onerror=()=>{img.style.opacity=".12";img.alt=title+" — image unavailable; artwork details remain available"}}
+document.getElementById("featured").innerHTML=[works[0],works[1],works[4]].map(card).join("");
+function renderGallery(filter="All",q=""){let list=works.filter(w=>(filter==="All"||w.tag===filter||w.c===filter)&&(`${w.t} ${w.a}`.toLowerCase().includes(q.toLowerCase())));document.getElementById("galleryGrid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No works found. Try another search.</p>'}
+renderGallery();
+document.getElementById("filters").addEventListener("click",e=>{if(!e.target.matches(".filter"))return;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));e.target.classList.add("active");renderGallery(e.target.dataset.filter,document.getElementById("search").value)});
+document.getElementById("search").addEventListener("input",()=>renderGallery(document.querySelector(".filter.active").dataset.filter,document.getElementById("search").value));
+document.getElementById("artistGrid").innerHTML=artists.map((a,i)=>`<article class="artist" role="button" tabindex="0" onclick="openArtist(&quot;${a[0]}&quot;)"><span class="num">ARTIST 0${i+1}</span><h3>${a[0]} ↗</h3><div class="detail-meta">${a[1]}</div><p>${a[2]}</p></article>`).join("");
+function openWork(i){const w=works[Number(i)];document.getElementById("detailImg").src=imgUrl(w.file);document.getElementById("detailImg").alt=w.t;document.getElementById("detailCategory").textContent=w.c==="Dark"?"Dark & emotional art":w.c+" art";document.getElementById("detailTitle").textContent=w.t;document.getElementById("detailMeta").textContent=w.a+" · "+w.y;document.getElementById("detailStory").textContent=w.story;document.getElementById("detailMeaning").textContent=w.meaning;document.getElementById("detailFact").innerHTML="<b>Collection note:</b> "+w.fact;location.hash="work-"+i;updateSaveButton();window.scrollTo(0,0)}
+function openArtist(name){
+ const a=artists.find(x=>x[0]===name), p=artistProfiles[name]; if(!a||!p)return;
+ document.getElementById("artistName").textContent=name;
+ document.getElementById("artistYears").textContent=a[1];
+ document.getElementById("artistBio").textContent=p.bio;
+ document.getElementById("artistLegacy").textContent=p.legacy;
+ const im=document.getElementById("artistImg"); im.src=imgUrl(p.image); im.alt=name;
+ const related=works.filter(w=>w.a===name);
+ document.getElementById("artistWorks").innerHTML=related.length?related.map(w=>`<div class="fact"><b>${w.t}</b> · ${w.y} <a style="color:var(--gold);float:right" href="#work-${works.indexOf(w)}">View ↗</a></div>`).join(""):"<p>Explore the gallery for related works.</p>";
+ location.hash="artist-profile"; window.scrollTo(0,0);
+}
+function route(){let h=location.hash.slice(1)||"home";let page=h.startsWith("work-")?"detail":(h==="artist-profile"?"artist-detail":h);document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===page));if(h.startsWith("work-")){let i=Number(h.split("-")[1]);if(works[i]){let w=works[i];document.getElementById("detailImg").src=imgUrl(w.file);document.getElementById("detailCategory").textContent=w.c+" art";document.getElementById("detailTitle").textContent=w.t;document.getElementById("detailMeta").textContent=w.a+" · "+w.y;document.getElementById("detailStory").textContent=w.story;document.getElementById("detailMeaning").textContent=w.meaning;document.getElementById("detailFact").innerHTML="<b>Collection note:</b> "+w.fact}}document.getElementById("navLinks").classList.remove("open");if(h==="collection")renderSaved();if(h.startsWith("work-"))updateSaveButton();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+async function findCommonsImage(title,artist){
+ const query=`filetype:bitmap "${title}" "${artist}"`;
+ const api=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json&origin=*`;
+ try{
+  const response=await fetch(api); if(!response.ok)return null;
+  const data=await response.json(); const pages=Object.values(data.query?.pages||{});
+  const normalized=title.toLowerCase().replaceAll(" ","_");
+  const match=pages.find(x=>(x.title||"").toLowerCase().includes(normalized))||pages[0];
+  return match?.imageinfo?.[0]?.thumburl||match?.imageinfo?.[0]?.url||null;
+ }catch(error){return null}
+}
+async function repairArtworkImages(){
+ const images=[...document.querySelectorAll("#featured img,#galleryGrid img,#detailImg")];
+ for(const image of images){
+  if(image.dataset.checked)continue;
+  const work=works.find(w=>w.t===image.alt);
+  if(!work)continue;
+  image.dataset.checked="yes";
+  const corrected=await findCommonsImage(work.t,work.a);
+  if(corrected)image.src=corrected;
+ }
+}
+const artworkObserver=new MutationObserver(()=>repairArtworkImages());
+artworkObserver.observe(document.body,{childList:true,subtree:true});
+repairArtworkImages();
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
+document.getElementById("backBtn").addEventListener("click",()=>location.hash="gallery");
+
+// Theme preference: only the theme is saved; passwords are never stored.
+const themeToggle=document.getElementById("themeToggle");
+function applyTheme(theme){
+  const light=theme==="light";
+  document.body.classList.toggle("light-mode",light);
+  themeToggle.innerHTML=light?"☾ <span>Dark</span>":"☼ <span>Light</span>";
+  themeToggle.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
+  try{localStorage.setItem("atelier-theme",theme)}catch(e){}
+}
+let savedTheme="dark";
+try{savedTheme=localStorage.getItem("atelier-theme")||"dark"}catch(e){}
+applyTheme(savedTheme);
+themeToggle.addEventListener("click",()=>applyTheme(document.body.classList.contains("light-mode")?"dark":"light"));
+
+const authOverlay=document.getElementById("authOverlay");
+const accountBtn=document.getElementById("accountBtn");
+const authClose=document.getElementById("authClose");
+const signInTab=document.getElementById("signInTab");
+const signUpTab=document.getElementById("signUpTab");
+const authForm=document.getElementById("authForm");
+const authName=document.getElementById("authName");
+const authNameLabel=document.getElementById("nameLabel");
+const authPassword=document.getElementById("authPassword");
+const authSubmit=document.getElementById("authSubmit");
+const authTitle=document.getElementById("authTitle");
+const authStatus=document.getElementById("authStatus");
+let authMode="signin";
+let demoUser=null;
+function setAuthMode(mode){
+  authMode=mode;
+  const creating=mode==="signup";
+  signInTab.classList.toggle("active",!creating);
+  signUpTab.classList.toggle("active",creating);
+  authName.hidden=!creating;
+  authNameLabel.hidden=!creating;
+  authName.required=creating;
+  authPassword.autocomplete=creating?"new-password":"current-password";
+  authTitle.textContent=creating?"Create your place in art.":"Welcome to ATELIER.";
+  authSubmit.textContent=creating?"Create account ↗":"Sign in ↗";
+  authStatus.textContent="";
+}
+function openAuth(){
+  authStatus.textContent="";
+  authOverlay.classList.add("open");
+  authOverlay.setAttribute("aria-hidden","false");
+  setTimeout(()=>document.getElementById("authEmail").focus(),40);
+}
+function closeAuth(){
+  authOverlay.classList.remove("open");
+  authOverlay.setAttribute("aria-hidden","true");
+}
+accountBtn.addEventListener("click",()=>demoUser?(demoUser=null,accountBtn.textContent="Sign in",authStatus.textContent="You have signed out.") : openAuth());
+authClose.addEventListener("click",closeAuth);
+authOverlay.addEventListener("click",e=>{if(e.target===authOverlay)closeAuth()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAuth()});
+signInTab.addEventListener("click",()=>setAuthMode("signin"));
+signUpTab.addEventListener("click",()=>setAuthMode("signup"));
+authForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const email=document.getElementById("authEmail").value.trim();
+  if(!authForm.reportValidity())return;
+  demoUser={email:email,name:authMode==="signup"?authName.value.trim():email.split("@")[0]};
+  accountBtn.textContent="Sign out";
+  authStatus.textContent=authMode==="signup"?"Preview account created. Welcome to ATELIER!":"Signed in to this preview. Welcome back!";
+  authForm.reset();
+  setTimeout(closeAuth,1200);
+});
+// This is a visual front-end preview only; it does not create secure online accounts.
+
+
+// Personal collection: favorites are stored only in this browser.
+function getSavedWorks(){try{return JSON.parse(localStorage.getItem("atelier-favorites")||"[]")}catch(e){return []}}
+function setSavedWorks(ids){try{localStorage.setItem("atelier-favorites",JSON.stringify(ids))}catch(e){}}
+function isSaved(i){return getSavedWorks().includes(Number(i))}
+function updateSaveButton(){
+ const b=document.getElementById("saveArtwork"); if(!b)return;
+ const i=Number((location.hash.match(/^#work-(\d+)/)||[])[1]);
+ b.textContent=isSaved(i)?"♥ Saved to my collection":"♡ Save to my collection";
+}
+function renderSaved(){
+ const ids=getSavedWorks(), target=document.getElementById("savedGrid");
+ if(!target)return;
+ target.innerHTML=ids.length?ids.filter(i=>works[i]).map(i=>card(works[i])).join(""):'<p class="empty">Your collection is waiting. Open any painting and choose “Save to my collection”.</p>';
+}
+document.getElementById("saveArtwork").addEventListener("click",()=>{
+ const m=location.hash.match(/^#work-(\d+)/);if(!m)return;
+ const i=Number(m[1]), ids=getSavedWorks();
+ const next=ids.includes(i)?ids.filter(x=>x!==i):[...ids,i];
+ setSavedWorks(next);updateSaveButton();
+});
+function renderDailyArtwork(){
+ const index=Math.floor(Date.now()/86400000)%works.length, w=works[index], i=works.indexOf(w);
+ document.getElementById("dailyArtwork").innerHTML=`<img loading="lazy" src="${imgUrl(w.file)}" alt="${w.t}" onerror="imageFallback(this,'${w.t.replace(/'/g,"")}','${w.a.replace(/'/g,"")}')"><div class="daily-copy"><small>${w.a} · ${w.y}</small><h3>${w.t}</h3><p>${w.meaning}</p><div class="daily-actions"><a class="btn" href="#work-${i}">Discover this artwork ↗</a><button class="btn ghost" type="button" id="dailySave">♡ Save artwork</button></div></div>`;
+ document.getElementById("dailySave").addEventListener("click",()=>{const ids=getSavedWorks();if(!ids.includes(i))ids.push(i);setSavedWorks(ids);document.getElementById("dailySave").textContent="♥ Saved"});
+}
+renderDailyArtwork();renderSaved();
+document.getElementById("roomGrid").innerHTML="";
+document.querySelectorAll(".room-open").forEach(btn=>btn.addEventListener("click",()=>{
+ const room=btn.closest(".room-card"), key=room.dataset.room;
+ document.getElementById("roomEyebrow").textContent=room.querySelector("span").textContent;
+ document.getElementById("roomTitle").textContent=room.querySelector("h2").textContent;
+ document.getElementById("roomDescription").textContent=room.querySelector("p").textContent;
+ const chosen=works.filter(w=>key==="All"||(key==="Famous"?w.tag==="Famous":w.c===key));
+ document.getElementById("roomGrid").innerHTML=chosen.length?chosen.map(card).join(""):'<p class="empty">This room is being curated. Explore another room for now.</p>';
+ document.getElementById("roomGrid").scrollIntoView({behavior:"smooth",block:"start"});
+}));
+const eraWorkMap={
+ "Renaissance":["Mona Lisa","The Last Supper","The Birth of Venus"],
+ "Baroque":["Girl with a Pearl Earring","The Night Watch"],
+ "Romanticism":["Wanderer above the Sea of Fog","The Raft of the Medusa"],
+ "Impressionism":["Impression, Sunrise","Water Lilies"],
+ "Post-Impressionism":["The Starry Night","The Bedroom","Sunflowers"],
+ "Surrealism":["The Persistence of Memory","The Son of Man"]
+};
+document.querySelectorAll(".era-open").forEach(btn=>btn.addEventListener("click",()=>{
+ const era=btn.closest(".timeline-era").dataset.era, names=eraWorkMap[era]||[];
+ const chosen=works.filter(w=>names.some(n=>w.t.toLowerCase().includes(n.toLowerCase())));
+ document.getElementById("eraEyebrow").textContent=era;
+ document.getElementById("eraTitle").textContent="Selected works from "+era;
+ document.getElementById("eraGrid").innerHTML=chosen.length?chosen.map(card).join(""):'<p class="empty">No works from this era are currently tagged in the collection. Browse the full gallery to explore more.</p>';
+ document.getElementById("eraGrid").scrollIntoView({behavior:"smooth",block:"start"});
+}));
+const quizAnswers={};
+document.querySelectorAll(".quiz-options button").forEach(btn=>btn.addEventListener("click",()=>{
+ const group=btn.closest(".quiz-options"), key=group.dataset.question;
+ group.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+ btn.classList.add("selected");quizAnswers[key]=btn.dataset.value;
+ document.getElementById("quizResult").disabled=Object.keys(quizAnswers).length!==3;
+}));
+document.getElementById("quizResult").addEventListener("click",()=>{
+ const mood=quizAnswers.mood,world=quizAnswers.world,palette=quizAnswers.palette;
+ let picks=works.filter(w=>w.c===mood);
+ if(world==="nature")picks=picks.filter(w=>/starry|water|sunflower|landscape|garden|sea|sunrise/i.test(w.t+" "+w.story));
+ if(world==="people")picks=picks.filter(w=>/portrait|girl|mona|kiss|last supper|people|woman/i.test(w.t+" "+w.story));
+ if(world==="imagination")picks=picks.filter(w=>w.c==="Dreamlike"||/dream|symbol|surreal/i.test(w.meaning+" "+w.story));
+ if(!picks.length)picks=works.filter(w=>w.c===mood);
+ if(!picks.length)picks=works.slice(0,3);
+ picks=picks.slice(0,3);
+ const title=mood==="Dark"?"The Emotional Observer":mood==="Dreamlike"?"The Dream Seeker":"The Art Explorer";
+ document.getElementById("quizOutcome").innerHTML=`<h3>Your art taste: ${title}</h3><p>Your choices suggest you're drawn to ${mood==="Dark"?"powerful emotion and atmosphere":mood==="Dreamlike"?"mystery, symbolism, and imagination":"memorable works and expressive stories"}. Start with these paintings:</p><div class="art-grid">${picks.map(card).join("")}</div>`;
+});
+function getReviews(){try{return JSON.parse(localStorage.getItem("atelier-reviews")||"[]")}catch(e){return []}}
+function renderReviews(){
+ const reviews=getReviews();
+ document.getElementById("reviewList").innerHTML=reviews.length?reviews.slice().reverse().map(r=>`<article class="review-card"><h3>${escapeReview(r.name)}</h3><p>${escapeReview(r.text)}</p><small>${new Date(r.date).toLocaleDateString()}</small></article>`).join(""):'<p class="empty">Be the first visitor to leave a thought.</p>';
+}
+function escapeReview(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+renderReviews();
+document.getElementById("reviewForm").addEventListener("submit",e=>{
+ e.preventDefault();const name=document.getElementById("reviewName").value.trim(),text=document.getElementById("reviewText").value.trim();
+ if(!name||!text)return;
+ const reviews=getReviews();reviews.push({name,text,date:new Date().toISOString()});
+ try{localStorage.setItem("atelier-reviews",JSON.stringify(reviews.slice(-40)))}catch(e){}
+ e.target.reset();renderReviews();
+});
+const zoomOverlay=document.getElementById("zoomOverlay"),zoomImage=document.getElementById("zoomImage");
+document.getElementById("zoomArtwork").addEventListener("click",()=>{
+ const im=document.getElementById("detailImg");zoomImage.src=im.src;zoomImage.alt=im.alt;
+ document.getElementById("zoomCaption").textContent=im.alt;
+ zoomOverlay.classList.add("open");zoomOverlay.setAttribute("aria-hidden","false");
+});
+function closeZoom(){zoomOverlay.classList.remove("open");zoomOverlay.setAttribute("aria-hidden","true");zoomImage.classList.remove("zoomed")}
+document.getElementById("zoomClose").addEventListener("click",closeZoom);
+zoomOverlay.addEventListener("click",e=>{if(e.target===zoomOverlay)closeZoom()});
+zoomImage.addEventListener("click",()=>zoomImage.classList.toggle("zoomed"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeZoom()});
+
+</script>
+</body></html>
