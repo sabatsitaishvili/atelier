@@ -299,47 +299,61 @@ const artistProfiles = {
 };
 function imgUrl(file){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)}
 function card(w){return `<article class="art-card" data-title="${w.t.toLowerCase()} ${w.a.toLowerCase()}" onclick="openWork('${works.indexOf(w)}')"><img loading="lazy" src="${imgUrl(w.file)}" alt="${w.t}" onerror="imageFallback(this,'${w.t.replace(/'/g,"")}','${w.a.replace(/'/g,"")}')"><div class="card-info"><small>${w.a} · ${w.y}</small><h3>${w.t}<span class="arrow">↗</span></h3><p>${w.c==="Dark"?"Dark & emotional":w.c==="Dreamlike"?"Dreamlike":"A celebrated masterpiece"}</p></div></article>`}
-function imageFallback(img,title,artist){if(img.dataset.tried)return;img.dataset.tried="1";img.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(title.replaceAll(" ","_")+".jpg");img.onerror=()=>{img.style.opacity=".12";img.alt=title+" — image unavailable; artwork details remain available"}}
+async function imageFallback(img,title,artist){
+ if(img.dataset.apiTried==="yes")return;
+ img.dataset.apiTried="yes";
+ img.style.opacity=".55";
+ try{
+  const query=encodeURIComponent(title+" "+(artist||""));
+  const api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+query+"&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url&iiurlwidth=1400&format=json&origin=*";
+  const response=await fetch(api);
+  if(!response.ok)throw new Error("Image search failed");
+  const data=await response.json();
+  const pages=Object.values(data.query?.pages||{}).filter(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url);
+  const words=title.toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>2);
+  pages.sort((a,b)=>{
+   const score=p=>{const name=(p.title||"").toLowerCase();return words.reduce((n,w)=>n+(name.includes(w)?1:0),0)};
+   return score(b)-score(a);
+  });
+  const url=pages[0]?.imageinfo?.[0]?.thumburl||pages[0]?.imageinfo?.[0]?.url;
+  if(!url)throw new Error("No matching image found");
+  img.onerror=()=>{img.style.opacity=".15";img.alt=title+" — image unavailable; artwork details remain available"};
+  img.src=url;
+  img.style.opacity="1";
+ }catch(error){
+  img.style.opacity=".15";
+  img.alt=title+" — image unavailable; artwork details remain available";
+ }
+}
 document.getElementById("featured").innerHTML=[works[0],works[1],works[4]].map(card).join("");
 function renderGallery(filter="All",q=""){let list=works.filter(w=>(filter==="All"||w.tag===filter||w.c===filter)&&(`${w.t} ${w.a}`.toLowerCase().includes(q.toLowerCase())));document.getElementById("galleryGrid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No works found. Try another search.</p>'}
 renderGallery();
 document.getElementById("filters").addEventListener("click",e=>{if(!e.target.matches(".filter"))return;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));e.target.classList.add("active");renderGallery(e.target.dataset.filter,document.getElementById("search").value)});
 document.getElementById("search").addEventListener("input",()=>renderGallery(document.querySelector(".filter.active").dataset.filter,document.getElementById("search").value));
 document.getElementById("artistGrid").innerHTML=artists.map((a,i)=>`<article class="artist" role="button" tabindex="0" onclick="openArtist(&quot;${a[0]}&quot;)"><span class="num">ARTIST 0${i+1}</span><h3>${a[0]} ↗</h3><div class="detail-meta">${a[1]}</div><p>${a[2]}</p></article>`).join("");
-function openWork(i){const w=works[Number(i)];document.getElementById("detailImg").src=imgUrl(w.file);document.getElementById("detailImg").alt=w.t;document.getElementById("detailCategory").textContent=w.c==="Dark"?"Dark & emotional art":w.c+" art";document.getElementById("detailTitle").textContent=w.t;document.getElementById("detailMeta").textContent=w.a+" · "+w.y;document.getElementById("detailStory").textContent=w.story;document.getElementById("detailMeaning").textContent=w.meaning;document.getElementById("detailFact").innerHTML="<b>Collection note:</b> "+w.fact;location.hash="work-"+i;updateSaveButton();window.scrollTo(0,0)}
+function openWork(i){const w=works[Number(i)];document.getElementById("detailImg").src=imgUrl(w.file);document.getElementById("detailImg").alt=w.t;document.getElementById("detailImg").onerror=()=>imageFallback(document.getElementById("detailImg"),w.t,w.a);document.getElementById("detailCategory").textContent=w.c==="Dark"?"Dark & emotional art":w.c+" art";document.getElementById("detailTitle").textContent=w.t;document.getElementById("detailMeta").textContent=w.a+" · "+w.y;document.getElementById("detailStory").textContent=w.story;document.getElementById("detailMeaning").textContent=w.meaning;document.getElementById("detailFact").innerHTML="<b>Collection note:</b> "+w.fact;location.hash="work-"+i;updateSaveButton();window.scrollTo(0,0)}
 function openArtist(name){
  const a=artists.find(x=>x[0]===name), p=artistProfiles[name]; if(!a||!p)return;
  document.getElementById("artistName").textContent=name;
  document.getElementById("artistYears").textContent=a[1];
  document.getElementById("artistBio").textContent=p.bio;
  document.getElementById("artistLegacy").textContent=p.legacy;
- const im=document.getElementById("artistImg"); im.src=imgUrl(p.image); im.alt=name;
+ const im=document.getElementById("artistImg"); im.src=imgUrl(p.image); im.alt=name; im.onerror=()=>imageFallback(im,name,name);
  const related=works.filter(w=>w.a===name);
  document.getElementById("artistWorks").innerHTML=related.length?related.map(w=>`<div class="fact"><b>${w.t}</b> · ${w.y} <a style="color:var(--gold);float:right" href="#work-${works.indexOf(w)}">View ↗</a></div>`).join(""):"<p>Explore the gallery for related works.</p>";
  location.hash="artist-profile"; window.scrollTo(0,0);
 }
-function route(){let h=location.hash.slice(1)||"home";let page=h.startsWith("work-")?"detail":(h==="artist-profile"?"artist-detail":h);document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===page));if(h.startsWith("work-")){let i=Number(h.split("-")[1]);if(works[i]){let w=works[i];document.getElementById("detailImg").src=imgUrl(w.file);document.getElementById("detailCategory").textContent=w.c+" art";document.getElementById("detailTitle").textContent=w.t;document.getElementById("detailMeta").textContent=w.a+" · "+w.y;document.getElementById("detailStory").textContent=w.story;document.getElementById("detailMeaning").textContent=w.meaning;document.getElementById("detailFact").innerHTML="<b>Collection note:</b> "+w.fact}}document.getElementById("navLinks").classList.remove("open");if(h==="collection")renderSaved();if(h.startsWith("work-"))updateSaveButton();window.scrollTo(0,0)}
+function route(){let h=location.hash.slice(1)||"home";let page=h.startsWith("work-")?"detail":(h==="artist-profile"?"artist-detail":h);document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===page));if(h.startsWith("work-")){let i=Number(h.split("-")[1]);if(works[i]){let w=works[i];document.getElementById("detailImg").src=imgUrl(w.file);document.getElementById("detailImg").alt=w.t;document.getElementById("detailImg").onerror=()=>imageFallback(document.getElementById("detailImg"),w.t,w.a);document.getElementById("detailCategory").textContent=w.c+" art";document.getElementById("detailTitle").textContent=w.t;document.getElementById("detailMeta").textContent=w.a+" · "+w.y;document.getElementById("detailStory").textContent=w.story;document.getElementById("detailMeaning").textContent=w.meaning;document.getElementById("detailFact").innerHTML="<b>Collection note:</b> "+w.fact}}document.getElementById("navLinks").classList.remove("open");if(h==="collection")renderSaved();if(h.startsWith("work-"))updateSaveButton();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
-async function findCommonsImage(title,artist){
- const query=`filetype:bitmap "${title}" "${artist}"`;
- const api=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json&origin=*`;
- try{
-  const response=await fetch(api); if(!response.ok)return null;
-  const data=await response.json(); const pages=Object.values(data.query?.pages||{});
-  const normalized=title.toLowerCase().replaceAll(" ","_");
-  const match=pages.find(x=>(x.title||"").toLowerCase().includes(normalized))||pages[0];
-  return match?.imageinfo?.[0]?.thumburl||match?.imageinfo?.[0]?.url||null;
- }catch(error){return null}
-}
-async function repairArtworkImages(){
- const images=[...document.querySelectorAll("#featured img,#galleryGrid img,#detailImg")];
+
+function repairArtworkImages(){
+ const images=[...document.querySelectorAll("#featured img,#galleryGrid img,#detailImg,#dailyArtwork img")];
  for(const image of images){
-  if(image.dataset.checked)continue;
   const work=works.find(w=>w.t===image.alt);
-  if(!work)continue;
-  image.dataset.checked="yes";
-  const corrected=await findCommonsImage(work.t,work.a);
-  if(corrected)image.src=corrected;
+  if(work&&!image.dataset.errorHandler){
+   image.dataset.errorHandler="yes";
+   image.onerror=()=>imageFallback(image,work.t,work.a);
+  }
  }
 }
 const artworkObserver=new MutationObserver(()=>repairArtworkImages());
